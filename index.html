@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <title>Document</title>
+   
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+    }
+
+    
+    .menu{
+      background:#f3f3f3;
+      padding:20px 0;
+      text-align:center;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#333;
+      margin:0 18px;
+      font-size:14px;
+      text-transform:uppercase;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:black;
+      font-weight:bold;
+    }
+
+    
+    .shipping{
+      background:#efe6c9;
+      text-align:center;
+      padding:15px 0;
+      font-size:14px;
+      font-weight:bold;
+      border-top:1px solid #ddd;
+    }
+
+    .hero-slider-section {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 135px); 
+    min-height: 500px;
+    background-image: url('public/images/slideshow-1_10f93c77-966b-42f0-86aa-4d863fbe8090_2048x.jpg');
+    background-size: cover;
+    background-position: center 30%;
+    display: flex;
+    align-items: center;
+    padding-left: 8%;
+    }
+    .hero-text-box {
+    max-width: 550px;
+    z-index: 2;
+    }
+    .hero-subheadline {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: #000000;
+    }
+    .hero-headline {
+    font-size: clamp(40px, 6vw, 76px); 
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 30px;
+    color: #000000;
+    }
+    .shop-now-btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    padding: 14px 38px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    }
+    .shop-now-btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+    }
+    .slider-arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    color: #000000;
+    transition: transform 0.2s;
+    }
+    .slider-arrow-btn:hover {
+    transform: translateY(-50%) scale(1.05);
+    }
+    .slider-arrow-btn.left { left: 25px; }
+    .slider-arrow-btn.right { right: 25px; }
+
+    .mission-section {
+    background-color: #ffffff;
+    padding: 90px 20px;
+    text-align: center;
+    }
+    .mission-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #000000;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    }
+    .mission-quote {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 500;
+    color: #000000;
+    max-width: 850px;
+    margin: 0 auto;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+    }
+
+    .recommended-section {
+            background-color: #f5f5f7; /* Màu nền tổng thể xám nhạt */
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .rec-equal-height {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch; /* Buộc 2 cột cao bằng nhau khít sàn */
+        }
+
+        .recommended-left-box {
+            width: 100%;
+            height: 100%;
+            min-height: 580px; /* Định hình chiều cao tiêu chuẩn */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f5f5f7;
+        }
+
+        .recommended-left-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ép ảnh người mẫu lấp đầy không để lộ khoảng trống lỗi */
+            object-position: center center;
+        }
+
+        .recommended-right-box {
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Đưa toàn bộ cụm sản phẩm vào tâm dọc */
+            align-items: center;     /* Đưa toàn bộ cụm sản phẩm vào tâm ngang */
+            height: 100%;
+            min-height: 580px;
+            background-color: #f5f5f7; /* Đồng bộ tông nền với cột trái */
+        }
+
+        .rec-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #000000;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .product-card {
+            max-width: 550px; /* Định kích cỡ khối vuông sản phẩm cân đối */
+            width: 100%;
+            text-align: center;
+        }
+
+        .product-img-wrap {
+            padding: 35px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            aspect-ratio: 1 / 1; /* Khung hình vuông chuẩn */
+        }
+
+        .product-img-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .product-name {
+            font-size: 11px;
+            color: #000000;
+            margin-bottom: 6px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .rating-stars {
+            color: #000000;
+            font-size: 10px;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .collection h2{
+            text-align:center;
+            margin-bottom:40px;
+            font-weight:bold;
+            letter-spacing:2px;
+        }
+
+        .card{
+            border:none;
+        }
+
+        .card img{
+            width:100%;
+        }
+
+        .card-title{
+            font-size:14px;
+            margin-top:10px;
+        }
+
+       body{
+      background:#f5f5f5;
+      font-family:Arial, sans-serif;
+    }
+
+    .section-fashion{
+      padding:40px 15px;
+    }
+
+    .fashion-box{
+      height:500px;
+      overflow:hidden;
+    }
+
+    .fashion-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .trending-box{
+      background:#efebe4;
+      height:500px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+    }
+
+    .trending-box h2{
+      font-size:32px;
+      font-weight:700;
+      margin-bottom:35px;
+    }
+
+    .product-img{
+      width:220px;
+      margin-bottom:25px;
+    }
+
+    .product-name{
+      font-size:22px;
+      margin-bottom:15px;
+    }
+
+    .rating-stars{
+      margin-bottom:15px;
+      font-size:16px;
+    }
+
+    .price{
+      font-size:28px;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      background:#d3d3d3;
+      border-radius:50%;
+      display:inline-block;
+      margin:0 5px;
+    }
+
+    .dot.active{
+      background:black;
+    }
+
+    .text-box{
+      background:white;
+      height:500px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+
+      padding:40px;
+    }
+
+    .text-box h1{
+      font-size:72px;
+      font-weight:bold;
+      margin-bottom:30px;
+    }
+
+    .text-box p{
+      color:#666;
+      line-height:38px;
+      font-size:24px;
+
+      max-width:700px;
+      margin:auto;
+      margin-bottom:35px;
+    }
+
+    .view-btn{
+      text-decoration:none;
+      color:black;
+      font-weight:bold;
+      font-size:18px;
+      border-bottom:3px solid black;
+      padding-bottom:6px;
+    }
+
+
+
+    body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+        }
+        .category-card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5; 
+            overflow: hidden;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            object-position: center;
+        }
+        .btn-shop {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #ffffff;
+            color: #000000;
+            padding: 12px 35px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 0;
+            text-decoration: none;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .btn-shop:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: #ffffff;
+            color: #222222;
+        }
+
+        .blog-title {
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+
+        .blog-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .blog-img-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 11; 
+            overflow: hidden;
+            background-color: #f7f7f7;
+        }
+
+        .blog-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .blog-content {
+            background-color: #ffffff;
+            padding: 30px 30px 0 30px; 
+            margin-top: -35px; 
+            position: relative;
+            z-index: 2;
+            width: 90%; 
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        .post-title {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .post-title a {
+            color: #000000;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .post-title a:hover {
+            color: #666666;
+        }
+
+        .post-excerpt {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3; 
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        } 
+
+
+        .blog-divider {
+            width: 40px;
+            height: 1px;
+            background-color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .post-meta {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999999;
+            display: flex;
+            gap: 20px;
+        }
+
+        .post-meta i {
+            font-size: 10px;
+            margin-right: 5px;
+            color: #222222;
+        }
+
+
+        body{
+      background:#f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+
+    .testimonial-section{
+      padding:80px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:32px;
+      font-weight:700;
+      margin-bottom:60px;
+      text-transform:uppercase;
+    }
+
+    .testimonial-box{
+      padding:20px 40px;
+      position:relative;
+    }
+
+    .quote-icon{
+      font-size:50px;
+      color:#d9d9d9;
+      line-height:1;
+      margin-bottom:10px;
+    }
+
+    .stars{
+      color:#000;
+      margin-bottom:15px;
+      letter-spacing:2px;
+    }
+
+    .testimonial-text{
+      font-size:18px;
+      line-height:1.8;
+      color:#333;
+      margin-bottom:25px;
+    }
+
+    .customer{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .customer img{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid #ddd;
+    }
+
+    .customer-info{
+      font-size:14px;
+      color:#444;
+    }
+
+    .divider{
+      border-right:1px solid #ddd;
+    }
+
+    .dots{
+      text-align:center;
+      margin-top:50px;
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#d3d3d3;
+      display:inline-block;
+      margin:0 5px;
+    }
+
+    .dot.active{
+      background:#000;
+    }
+
+    @media(max-width:768px){
+      .divider{
+        border-right:none;
+        border-bottom:1px solid #ddd;
+        margin-bottom:30px;
+        padding-bottom:30px;
+      }
+
+      .testimonial-box{
+        padding:20px;
+      }
+
+      .section-title{
+        font-size:24px;
+      }
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f5f5f5;
+    }
+
+    .footer{
+      background:#efede8;
+      padding-top:70px;
+      color:#222;
+    }
+
+    .footer h2{
+      font-size:42px;
+      font-weight:700;
+      margin-bottom:25px;
+    }
+
+    .footer-text{
+      color:#555;
+      line-height:2;
+      font-size:15px;
+    }
+
+    .footer-text span{
+      font-size:36px;
+      color:#222;
+    }
+
+    .footer strong{
+      color:#000;
+    }
+
+    .footer-title{
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:25px;
+      text-transform:uppercase;
+    }
+
+    .footer-links{
+      list-style:none;
+      padding:0;
+    }
+
+    .footer-links li{
+      margin-bottom:14px;
+    }
+
+    .footer-links a{
+      text-decoration:none;
+      color:#666;
+      font-size:14px;
+      transition:0.3s;
+    }
+
+    .footer-links a:hover{
+      color:#000;
+    }
+
+    .social-icons a{
+      color:#111;
+      font-size:20px;
+      margin-right:22px;
+      transition:0.3s;
+    }
+
+    .social-icons a:hover{
+      color:#777;
+    }
+
+    .newsletter-text{
+      color:#666;
+      font-size:14px;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    .newsletter input{
+      width:100%;
+      height:50px;
+      border:1px solid #aaa;
+      padding-left:15px;
+      outline:none;
+      margin-bottom:15px;
+      background:transparent;
+    }
+
+    .newsletter button{
+      background:#111;
+      color:#aaa;
+      border:none;
+      padding:14px 35px;
+      font-size:13px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .newsletter button:hover{
+      background:#333;
+    }
+
+    .footer-bottom{
+      border-top:1px solid #ddd;
+      margin-top:70px;
+      padding:25px 0;
+      font-size:14px;
+      color:#666;
+    }
+
+    .payment-icons img{
+      height:22px;
+      margin-right:10px;
+    }
+
+    .currency{
+      display:flex;
+      align-items:center;
+      justify-content:end;
+      gap:10px;
+    }
+
+    .arrow-circle{
+      width:36px;
+      height:36px;
+      border:1px solid #333;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    @media(max-width:768px){
+
+      .footer{
+        text-align:center;
+      }
+
+      .social-icons{
+        margin-bottom:40px;
+      }
+
+      .currency{
+        justify-content:center;
+        margin-top:20px;
+      }
+
+      .payment-icons{
+        margin-top:20px;
+      }
+    }
+  </style>
+</head>
+<body>
+ <div class="bg-dark text-white p-3 d-flex align-items-center" style="background-color: #000000 !important;">
+  <div class="d-flex align-items-center gap-3">
+    <div class="d-flex align-items-center" style="cursor: pointer; gap: 6px;">
+        <i class="bi bi-list fs-4" style="line-height: 1;"></i>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; opacity: 0.7;">MENU</span>
+    </div>
+    
+    <span style="opacity: 0.3; font-size: 14px; padding-bottom: 2px;">|</span>
+
+    <div class="d-flex align-items-center gap-3">
+        <a href="#" class="text-white text-decoration-none" style="font-size: 13px;"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-white text-decoration-none" style="font-size: 13px;"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="text-white text-decoration-none" style="font-size: 13px;"><i class="bi bi-pinterest"></i></a>
+        <a href="#" class="text-white text-decoration-none" style="font-size: 13px;"><i class="bi bi-vimeo"></i></a>
+        <a href="#" class="text-white text-decoration-none" style="font-size: 13px;"><i class="bi bi-instagram"></i></a>
+    </div>
+  </div>
+  <div class="position-absolute start-50 translate-middle-x">
+        <a href="#" class="text-white text-decoration-none" style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; font-family: sans-serif;">Salehub</a>
+  </div>
+  <div class="d-flex align-items-center gap-3" style="flex: 1; justify-content: flex-end;">
+        <a href="#" class="text-white text-decoration-none" style="font-size: 14px;"><i class="bi bi-search"></i></a>
+        
+        <span style="opacity: 0.2; font-size: 14px;">|</span>
+        
+        <a href="#" class="text-white text-decoration-none" style="font-size: 18px;"><i class="bi bi-person"></i></a>
+        
+        <span style="opacity: 0.2; font-size: 14px;">|</span>
+        
+        <a href="#" class="text-white text-decoration-none position-relative me-2" style="font-size: 16px;">
+            <i class="bi bi-bag"></i>
+            <span style="position: absolute; top: -5px; right: -8px; background-color: #f5e6c4; color: #000; font-size: 9px; font-weight: 700; border-radius: 50%; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center;">0</span>
+        </a>
+  </div>
+ </div>
+
+
+ <div class="menu">
+    <div class="container">
+
+      <a href="#">Dresses</a>
+      <a href="#">Shoes</a>
+      <a href="#">Denim Jacket</a>
+      <a href="#">Winter Coats</a>
+      <a href="#">Cardigans</a>
+      <a href="#">Blazers</a>
+      <a href="#">Sweater Dresses</a>
+      <a href="#">Denim Shorts</a>
+      <a href="#">T-Shirts</a>
+      <a href="#">Accessories</a>
+
+    </div>
+  </div>
+
+  
+  <div class="shipping">
+    FREE SHIPPING FOR ORDER ABOVE $200. SHOP NOW !
+  </div>
+  
+
+  <div class="hero-slider-section">
+        <button class="slider-arrow-btn left" aria-label="Previous Slide">
+            <i class="bi bi-arrow-left"></i>
+        </button>
+
+        <div class="hero-text-box">
+            <h3 class="hero-subheadline">DRESSES AND JUMPSUITS</h3>
+            <h1 class="hero-headline">DAISY DRESS</h1>
+            <a href="#" class="shop-now-btn">SHOP NOW</a>
+        </div>
+
+        <button class="slider-arrow-btn right" aria-label="Next Slide">
+            <i class="bi bi-arrow-right"></i>
+        </button>
+  </div>
+  
+
+  <div class="mission-section">
+        <div class="mission-title">Our Mission</div>
+        <p class="mission-quote">
+            “Being perfectly well-dressed gives one a tranquillity that no religion can bestow”
+        </p>
+  </div>
+  
+
+  <div class="recommended-section container-fluid px-0">
+        <div class="row g-0 rec-equal-height">
+            
+            <div class="col-md-6 text-center">
+                <div class="recommended-left-box">
+                    <video autoplay loop muted playsinline>
+                      <source src="public/images/video_3.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="recommended-right-box">
+                    <h2 class="rec-title">Recommended For You</h2>
+                    
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="public/images/1_b27601e3-4ba8-4cfa-95ea-ded4e0241681_380x481_crop_center.webp" alt="">
+                        </div>
+                        <h4 class="product-name">Shimmery mini skirt with ruching</h4>
+                        <div class="rating-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                        <div class="product-price">$17.00</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <section class="collection">
+        <div class="container">
+
+            <h2>DENIM COLLECTION</h2>
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="public/images/1_bc70b428-ba01-434a-87f7-7fc276929722_540x.jpg" alt="">
+                        <div class="card-title">Eco aware long sleeve blouse</div>
+                        <div class="rating-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <div class="price">$47.00</div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="public/images/5_225b97d3-5005-45cf-b46e-3d7d6ea50d47_720x.jpg" alt="">
+                        <div class="card-title">Oversized jacket with denim panels</div>
+                        <div class="rating-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <div class="price">$33.00</div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="public/images/1_35559729-bb4f-477a-afbb-d695451b9719_540x.jpg" alt="">
+                        <div class="card-title">Eco Aware organic cotton top</div>
+                        <div class="rating-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <div class="price">$39.00</div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="public/images/1_b5ddc236-576a-4f61-9439-8ccc8f44d2c4_720x.jpg" alt="">
+                        <div class="card-title">High collar quilted jacket</div>
+                        <div class="rating-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <div class="price">$132.00</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <ul>
+
+    </ul>
+    <section class="section-fashion">
+
+  <div class="container-fluid">
+    <div class="row g-0">
+      <div class="col-md-6">
+        <div class="fashion-box">
+          <img src="public/images/bn_4_bee301b8-f793-41b2-88a1-cc7b1fc8d0f0_1512x.jpg" alt="">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="trending-box">
+          <div>
+            <h2>TOP TRENDING</h2>
+            <img class="product-img"
+            src="public/images/slideshow-5_540x.jpg"
+            alt="">
+            <div class="product-name">
+              Denim jacket
+            </div>
+            <div class="rating-stars">
+              <i class="bi bi-star"></i>
+              <i class="bi bi-star"></i>
+              <i class="bi bi-star"></i>
+              <i class="bi bi-star"></i>
+              <i class="bi bi-star"></i>
+            </div>
+            <div class="price">
+              $62.00
+            </div>
+            <div>
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="text-box">
+          <div>
+            <h1>Loungewear</h1>
+            <p>
+              Whether you're craving a cozy-AF vibe or wanting
+              to level up your laid-back look, we've got a whole
+              lotta loungewear love to send your way.
+            </p>
+            <a href="#" class="view-btn">
+              VIEW MORE
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="fashion-box">
+          <img src="public/images/bn_1_1512x.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="collection">
+        <div class="container">
+
+            <h2>THE TEE SHOP</h2>
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="public/images/1_4b80156e-4a28-40af-a292-dc465bf35b1a_720x.jpg" alt="">
+                        <div class="card-title">Blended wool coat</div>
+                        <div class="rating-stars">
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                        <div class="price">$156.00</div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="public/images/1_35559729-bb4f-477a-afbb-d695451b9719_540x.jpg " alt="">
+                        <div class="card-title">Eco Aware organic cotton top</div>
+                        <div class="rating-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <div class="price">$39.00</div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="public/images/1_a623080a-877d-4b4b-b4be-2521798cef99_720x.jpg" alt="">
+                        <div class="card-title">Loose fit trousers with belt</div>
+                        <div class="rating-stars">
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                        <div class="price">$84.00</div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="public/images/1_b5ddc236-576a-4f61-9439-8ccc8f44d2c4_720x.jpg" alt="">
+                        <div class="card-title">Embossed knit cardigan</div>
+                        <div class="rating-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <div class="price">$18.00</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+</section>
+
+<div class="container-fluid px-4 py-5" style="max-width: 1400px;">
+        <div class="row g-4 justify-content-center">
+            
+            <div class="col-12 col-md-6">
+                <div class="category-card">
+                    <img src="public/images/bn_3_1296x.jpg" alt="Shop Women">
+                    <a href="#" class="btn-shop">Shop Women</a>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <div class="category-card">
+                    <img src="public/images/bn_4_1296x.jpg" alt="Shop Men">
+                    <a href="#" class="btn-shop">Shop Men</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <ul>
+
+    </ul>
+    <div class="container py-5" style="max-width: 1200px;">
+        <div class="text-center">
+            <h2 class="blog-title fs-4">From Our Blog</h2>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            
+            <div class="col-12 col-md-6">
+                <div class="blog-item">
+                    <div class="blog-img-wrapper">
+                        <img src="public/images/blog-1_900x.png" alt="Blog 1">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="post-title">
+                            <a href="#">5 Sweet Outfit Ideas You'll Wear Well Beyond Valentine's Days</a>
+                        </h3>
+                        <p class="post-excerpt">
+                            Valentine's Day 2021 has no choice but to unfold rather differently than usual, so we already know it will be one to remember. Lorem ipsum dolor sit amet...
+                        </p>
+                        <div class="blog-divider"></div>
+                        <div class="post-meta">
+                            <span><i class="fa-regular fa-user"></i> BY VINOVA THEME</span>
+                            <span><i class="fa-regular fa-calendar"></i> 04 APR 2021</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <div class="blog-item">
+                    <div class="blog-img-wrapper">
+                        <img src="public/images/blog-2_900x.png" alt="Blog 2">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="post-title">
+                            <a href="#">5 Sweet Outfit Ideas You'll Wear Well Beyond Valentine's Days</a>
+                        </h3>
+                        <p class="post-excerpt">
+                            Valentine's Day 2021 has no choice but to unfold rather differently than usual, so we already know it will be one to remember. Lorem ipsum dolor sit amet...
+                        </p>
+                        <div class="blog-divider"></div>
+                        <div class="post-meta">
+                            <span><i class="fa-regular fa-user"></i> BY VINOVA THEME</span>
+                            <span><i class="fa-regular fa-calendar"></i> 04 APR 2021</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<section>
+    <div class="container">
+
+      <h2 class="section-title">FROM OUR CUSTOMERS</h2>
+
+      <div class="row align-items-center">
+
+        <div class="col-md-6 divider">
+          <div class="testimonial-box">
+
+            <div class="quote-icon">
+              <i class="bi bi-quote"></i>
+            </div>
+
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+
+            <p class="testimonial-text">
+              Best purchase I’ve made this winter! The color and knitting are exquisite and it’s so comfy! Went from NYC to Miami without ever taking it off. Super cute!!
+            </p>
+
+            <div class="customer">
+              <img src="https://i.pravatar.cc/100?img=32" alt="">
+              <div class="customer-info">
+                — Christina M. / From Canada
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="testimonial-box">
+
+            <div class="quote-icon">
+              <i class="bi bi-quote"></i>
+            </div>
+
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+
+            <p class="testimonial-text">
+              Clothes are addicting! Love this brand and shoe. The arch support is wonderful and helps for long hours on your body. The narrow heel is wonderfully!
+            </p>
+
+            <div class="customer">
+              <img src="https://i.pravatar.cc/100?img=47" alt="">
+              <div class="customer-info">
+                — Christina M. / From Canada
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+
+      <!-- Top -->
+      <div class="row gy-5">
+
+        <!-- Left -->
+        <div class="col-lg-4">
+          <h2>Salehub</h2>
+
+          <div class="footer-text">
+            We’re available by phone
+            <span>+123-456-789</span><br>
+
+            info@example.com <br>
+
+            <strong>Monday till Friday 10 to 6 EST</strong>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="col-lg-4 offset-lg-4">
+          <div class="footer-title">
+            GET MORE RESERVED ON:
+          </div>
+
+          <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-pinterest"></i></a>
+            <a href="#"><i class="bi bi-vimeo"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Middle -->
+      <div class="row mt-5 gy-5">
+
+        <!-- About -->
+        <div class="col-md-3">
+          <div class="footer-title">ABOUT US</div>
+
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Factories</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <!-- Orders -->
+        <div class="col-md-3">
+          <div class="footer-title">ORDERS AND RETURNS</div>
+
+          <ul class="footer-links">
+            <li><a href="#">Help and advice</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Terms and conditions</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Account -->
+        <div class="col-md-3">
+          <div class="footer-title">MY ACCOUNT</div>
+
+          <ul class="footer-links">
+            <li><a href="#">Login</a></li>
+            <li><a href="#">Register</a></li>
+            <li><a href="#">My Wishlist</a></li>
+            <li><a href="#">Check Out</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-md-3">
+          <div class="footer-title">NEWSLETTER</div>
+
+          <div class="newsletter-text">
+            Receive our weekly newsletter. For dietary content, fashion insider and the best offers.
+          </div>
+
+          <div class="newsletter">
+            <input type="email" placeholder="Email address">
+
+            <button>SIGN ME UP</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+
+          <!-- Copyright -->
+          <div class="col-md-4">
+            Copyright © 2021 Vinovathemes.
+          </div>
+
+          <!-- Payment -->
+          <div class="col-md-4 text-center payment-icons">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg">
+          </div>
+
+          <!-- Currency -->
+          <div class="col-md-4">
+            <div class="currency">
+              Choose Currency :
+              <strong>USD</strong>
+
+              <div class="arrow-circle">
+                <i class="bi bi-chevron-up"></i>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+  
+</html>
